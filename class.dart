@@ -125,24 +125,21 @@ class Circle extends Shape {
 // * Cannot be initialized on their own (mixin cannot have a constructor).
 // * Can access private members of the class if they are in the same library.
 
-mixin swimmeable {
-  String _cake = "swimmeable";
-
-  String get name => _cake;
-  set name(String value) {
-    _cake = value;
-  }
+mixin Swimmable {
   void swim() {
     print("swimming");
   }
 }
 
-mixin diveable {
+mixin Diveable {
   void dive() {
     print("dive");
   }
 }
 
+abstract class Walkable {
+  void walk();
+}
 // we use with keyword to use mixin
 class Fish extends Animal with swimmeable, diveable {
   Fish(super.name);
@@ -172,9 +169,7 @@ abstract class Flyable {
   void fly();
 }
 
-abstract class walkable {
-  void walk();
-}
+
 
 class Bird implements Flyable, walkable {
   @override
